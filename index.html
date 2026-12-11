@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INKSPACE — Stories That Matter</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#faf9f6;--dark:#171717;--muted:#777;--accent:#d66b48}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--dark)}
+header{padding:22px 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:28px}
+nav a{color:#333;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--accent)}
+.hero{padding:90px 7% 75px;max-width:1200px;margin:auto}
+.tag{color:var(--accent);font-size:12px;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(42px,7vw,78px);max-width:850px;line-height:1.05;letter-spacing:-4px;margin:22px 0}
+.hero p{color:var(--muted);font-size:17px;line-height:1.8;max-width:550px}
+.container{padding:40px 7%;max-width:1400px;margin:auto}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.section-head h2{font-size:28px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{border:1px solid #ddd;background:transparent;padding:9px 17px;border-radius:30px;cursor:pointer}
+.filters button.active,.filters button:hover{background:var(--dark);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:white;border:1px solid #eee;border-radius:12px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 35px #0000000c}
+.card img{width:100%;height:220px;object-fit:cover}
+.card-content{padding:23px}
+.category{font-size:11px;color:var(--accent);font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+.card h3{font-size:21px;line-height:1.4;margin:12px 0}
+.card p{font-size:14px;color:var(--muted);line-height:1.7}
+.meta{display:flex;justify-content:space-between;margin-top:22px;color:#888;font-size:12px}
+.read{display:inline-block;margin-top:18px;color:var(--dark);font-weight:bold;text-decoration:none}
+.read:hover{color:var(--accent)}
+.newsletter{margin:70px 7%;padding:65px 25px;text-align:center;background:#222;color:white;border-radius:18px}
+.newsletter h2{font-size:36px;margin-bottom:15px}
+.newsletter p{color:#bbb;margin-bottom:25px}
+.newsletter form{display:flex;justify-content:center;gap:10px;max-width:480px;margin:auto}
+.newsletter input{flex:1;min-width:0;padding:14px;border:0;border-radius:6px}
+.newsletter button{background:var(--accent);color:white;border:0;padding:14px 20px;border-radius:6px;cursor:pointer}
+footer{padding:35px 7%;border-top:1px solid #eee;display:flex;justify-content:space-between;color:#888;font-size:13px}
+.article-view{display:none;padding:60px 7%;max-width:900px;margin:auto}
+.article-view img{width:100%;max-height:420px;object-fit:cover;border-radius:12px;margin:25px 0}
+.article-view h1{font-size:clamp(32px,5vw,55px);margin:15px 0}
+.article-view .body{font-size:17px;line-height:1.9;color:#444}
+.back{border:0;background:none;color:var(--accent);font-size:15px;cursor:pointer}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav{gap:12px}}
+@media(max-width:550px){header{padding:18px 5%}nav a:nth-child(2),nav a:nth-child(3){display:none}.hero{padding:65px 6%}.hero h1{letter-spacing:-2px}.container{padding:30px 5%}.grid{grid-template-columns:1fr}.newsletter{margin:40px 5%}.newsletter form{flex-direction:column}footer{gap:15px;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">INK<span>SPACE.</span></div>
+  <nav>
+    <a href="#" onclick="showHome()">Home</a>
+    <a href="#blogs">Explore</a>
+    <a href="#newsletter">Newsletter</a>
+  </nav>
+</header>
+
+<main id="home">
+<section class="hero">
+  <div class="tag">IDEAS. STORIES. PERSPECTIVES.</div>
+  <h1>Words that inspire. Stories that stay.</h1>
+  <p>A space for curious minds. Discover fresh perspectives on technology, creativity, business, and the world around us.</p>
+</section>
+
+<section class="container" id="blogs">
+  <div class="section-head">
+    <h2>Latest Stories</h2>
+    <span style="color:#888;font-size:13px">Explore our journal →</span>
+  </div>
+  <div class="filters">
+    <button class="active" onclick="filter('All',this)">All</button>
+    <button onclick="filter('Technology',this)">Technology</button>
+    <button onclick="filter('Business',this)">Business</button>
+    <button onclick="filter('Lifestyle',this)">Lifestyle</button>
+    <button onclick="filter('Design',this)">Design</button>
+  </div>
+  <div class="grid" id="blogGrid"></div>
+</section>
+
+<section class="newsletter" id="newsletter">
+  <h2>Stay curious.</h2>
+  <p>Get our latest stories delivered straight to your inbox.</p>
+  <form onsubmit="subscribe(event)">
+    <input type="email" placeholder="Enter your email address" required>
+    <button type="submit">Subscribe →</button>
+  </form>
+  <p id="message" style="margin-top:15px"></p>
+</section>
+</main>
+
+<section class="article-view" id="article">
+  <button class="back" onclick="showHome()">← Back to stories</button>
+  <div id="articleContent"></div>
+</section>
+
+<footer>
+  <div class="logo">INK<span>SPACE.</span></div>
+  <p>© 2026 Inkspace. Made for curious minds.</p>
+</footer>
+
+<script>
+const posts=[
+{cat:"Technology",title:"The Future of AI: How Technology Is Changing Everything",desc:"Explore how artificial intelligence is transforming the way we work, think, and live.",author:"Alex Morgan",date:"Dec 10, 2026",img:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900",body:"Artificial intelligence is changing our world at an extraordinary pace. From intelligent assistants to automated workflows, AI is becoming an important part of everyday life. The future will bring new opportunities for businesses, creators, and individuals who learn to work alongside these technologies."},
+{cat:"Business",title:"Building a Startup From Zero to One",desc:"A practical look at turning a simple idea into a business that creates real value.",author:"Sarah Lee",date:"Dec 09, 2026",img:"https://images.unsplash.com/photo-1556761175-b413da4baf72?w=900",body:"Every successful startup begins with a problem worth solving. Building a business requires curiosity, experimentation, customer feedback, and consistent execution. Start small, validate your idea, and improve with every lesson."},
+{cat:"Design",title:"Why Minimal Design Makes a Powerful Impact",desc:"Discover why simplicity, clarity, and thoughtful details make great digital experiences.",author:"James Wilson",date:"Dec 08, 2026",img:"https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=900",body:"Great design is not simply about removing things. It is about understanding what matters and presenting it clearly. Thoughtful typography, spacing, color, and hierarchy help people focus on what is important."},
+{cat:"Lifestyle",title:"The Art of Building Better Daily Habits",desc:"Small improvements every day can create remarkable changes over time.",author:"Emma Davis",date:"Dec 07, 2026",img:"https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=900",body:"Good habits are built through consistency rather than perfection. Start with small actions, connect them to existing routines, and make progress easy to measure. Over time, small improvements become meaningful change."},
+{cat:"Technology",title:"Cloud Computing: Powering the Digital World",desc:"Understand how cloud infrastructure makes modern applications scalable and accessible.",author:"David Kim",date:"Dec 06, 2026",img:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900",body:"Cloud computing allows organizations to access computing resources without owning all the underlying infrastructure. It provides flexibility, scalability, and new ways to build and deploy applications."},
+{cat:"Business",title:"The Power of Personal Branding",desc:"Learn how to build a recognizable identity and communicate your value.",author:"Olivia Brown",date:"Dec 05, 2026",img:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900",body:"A personal brand is the impression people develop from your work, communication, and ideas. Authenticity and consistency help build trust. Share useful knowledge and let your work demonstrate your strengths."}
+];
+
+const grid=document.getElementById("blogGrid");
+
+function render(items){
+ grid.innerHTML=items.map(p=>`
+ <article class="card">
+ <img src="${p.img}" alt="${p.title}" loading="lazy">
+ <div class="card-content">
+ <div class="category">${p.cat}</div>
+ <h3>${p.title}</h3>
+ <p>${p.desc}</p>
+ <div class="meta"><span>${p.author}</span><span>${p.date}</span></div>
+ <a class="read" href="#" onclick="openPost(${posts.indexOf(p)});return false">Read article →</a>
+ </div></article>`).join("");
+}
+
+function filter(cat,btn){
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ render(cat==="All"?posts:posts.filter(p=>p.cat===cat));
+}
+
+function openPost(index){
+ const p=posts[index];
+ document.getElementById("home").style.display="none";
+ const article=document.getElementById("article");
+ article.style.display="block";
+ document.getElementById("articleContent").innerHTML=`
+ <div class="category">${p.cat}</div>
+ <h1>${p.title}</h1>
+ <div class="meta"><span>By ${p.author}</span><span>${p.date}</span></div>
+ <img src="${p.img}" alt="${p.title}">
+ <div class="body"><p>${p.body}</p></div>`;
+ window.scrollTo(0,0);
+}
+
+function showHome(){
+ document.getElementById("article").style.display="none";
+ document.getElementById("home").style.display="block";
+ window.scrollTo(0,0);
+}
+
+function subscribe(e){
+ e.preventDefault();
+ document.getElementById("message").textContent="Thank you for subscribing!";
+ e.target.reset();
+}
+render(posts);
+</script>
+</body>
+</html>
